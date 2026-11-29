@@ -28,7 +28,7 @@ Everything is in **`lib/data.ts`** — edit and rebuild. No other file needs cha
 - `categories` → all services (cleaning, AC, painting, ceiling, interiors)
 - `faqs`, `whyUs`, `vizagAreas`
 
-Posters shown in the gallery are in `public/posters/`. Logo is `public/logo.png`.
+Posters shown in the gallery are in `public/posters/`. Service photos are in `public/images/` (free-to-use Pexels photos; swap in your own work photos anytime with the same file names). Logo is `public/logo.png`.
 
 ## Before going live (marked as guesses)
 - Working hours (`business.hours`) — not on the posters, currently "Mon – Sun, 8 AM – 8 PM".

@@ -128,12 +128,16 @@ export type Category = {
   title: string;
   blurb: string;
   icon: "sparkles" | "snowflake" | "paint" | "ceiling" | "sofa";
+  image: string;
+  from?: string; // starting price shown on the card; omit for quote-based
   items: string[];
 };
 
 export const categories: Category[] = [
   {
     id: "cleaning",
+    image: "/images/deep-cleaning.webp",
+    from: "₹4,000",
     title: "Cleaning",
     blurb: "Homes, apartments, offices and commercial spaces — spotless, hygienic, eco-friendly.",
     icon: "sparkles",
@@ -154,6 +158,8 @@ export const categories: Category[] = [
   },
   {
     id: "ac",
+    image: "/images/ac-service.webp",
+    from: "₹650",
     title: "AC Services",
     blurb: "Stay cool, stay comfortable. Expert technicians, professional service.",
     icon: "snowflake",
@@ -168,6 +174,7 @@ export const categories: Category[] = [
   },
   {
     id: "painting",
+    image: "/images/painting.webp",
     title: "Painting",
     blurb: "Give your home a fresh & beautiful look — inside and out.",
     icon: "paint",
@@ -181,6 +188,7 @@ export const categories: Category[] = [
   },
   {
     id: "ceiling",
+    image: "/images/ceiling.webp",
     title: "Ceiling Works",
     blurb: "Expert installation & finishing for homes and commercial spaces.",
     icon: "ceiling",
@@ -195,6 +203,7 @@ export const categories: Category[] = [
   },
   {
     id: "interiors",
+    image: "/images/interiors.webp",
     title: "Interiors",
     blurb: "Your space, our design, perfect execution — from 3D design to final handover.",
     icon: "sofa",
@@ -269,3 +278,13 @@ export const faqs = [
     a: "These depend on size and material. Message us on WhatsApp with your requirement (photos help) and we'll share a quote or arrange a site visit.",
   },
 ];
+
+// Photo cards for popular one-off services (prices from posters where known)
+export const specials = [
+  { title: "Washroom Deep Cleaning", from: "₹450", image: "/images/washroom.webp", text: "Manual or machine deep cleaning. Germ-free, fresh and sparkling." },
+  { title: "Sofa & Mattress Cleaning", image: "/images/sofa-cleaning.webp", text: "Deep cleaning for fabric sofas, chairs and mattresses." },
+  { title: "Kitchen Cleaning", image: "/images/kitchen-cleaning.webp", text: "Counters, cabinets indoor & outdoor, chimney and fridge exterior." },
+  { title: "Floor & Office Cleaning", image: "/images/floor-cleaning.webp", text: "Machine scrubbing for homes, offices and commercial spaces." },
+];
+
+// Photo credits: all images in /public/images are free-to-use photos from Pexels (pexels.com/license).

@@ -1,12 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins } from "next/font/google";
+import { Plus_Jakarta_Sans, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { business, packages } from "@/lib/data";
 
-const poppins = Poppins({
+const sans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-poppins",
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const serif = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  style: ["italic"],
+  variable: "--font-serif",
   display: "swap",
 });
 
@@ -31,14 +39,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Lakshmi Home Care Services, Vizag",
     description: "Clean Spaces, Better Living. Deep cleaning, AC, painting & interiors across Vizag. Book on WhatsApp.",
-    images: ["/posters/home-cleaning.jpg"],
+    images: ["/images/hero-team.webp"],
     locale: "en_IN",
     type: "website",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b3a8f",
+  themeColor: "#061a40",
 };
 
 const jsonLd = {
@@ -63,7 +71,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={poppins.variable}>
+    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
       <body>
         {children}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
