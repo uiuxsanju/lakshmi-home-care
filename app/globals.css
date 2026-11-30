@@ -1658,3 +1658,7 @@ dd {
     width: 100%;
   }
 }
+
+/* Service rows: solid WhatsApp booking button */
+.svc-cta { margin-top: 6px; }
+@media (max-width: 640px) { .svc-cta { width: 100%; } }

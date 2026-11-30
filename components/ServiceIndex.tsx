@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { categories, waLink, bookMessage } from "@/lib/data";
+import WhatsAppIcon from "./WhatsAppIcon";
 
 export default function ServiceIndex() {
   const [active, setActive] = useState(0);
@@ -52,12 +53,12 @@ export default function ServiceIndex() {
                 ))}
               </ul>
               <a
-                className="link-arrow"
+                className="btn btn-primary svc-cta"
                 href={waLink(`Hi Lakshmi Home Care 👋\nI need ${c.from ? "to book" : "a quote for"} *${c.title}*.\nArea in Vizag: \nDetails: `)}
                 target="_blank"
                 rel="noopener"
               >
-                {c.from ? "Book on WhatsApp" : "Ask for a quote"} <ArrowUpRight size={16} />
+                <WhatsAppIcon size={18} /> {c.from ? "Book on WhatsApp" : "Ask for a quote"} <ArrowUpRight size={16} />
               </a>
             </div>
           </li>
