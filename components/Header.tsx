@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Menu, X, Phone } from "lucide-react";
 import { business, waLink } from "@/lib/data";
 import WhatsAppIcon from "./WhatsAppIcon";
+import Logo from "./Logo";
 
 const links = [
   { href: "#services", label: "Services" },
@@ -29,7 +30,7 @@ export default function Header() {
     <header className={`header${scrolled || open ? " scrolled" : ""}`}>
       <div className="container header-inner">
         <a href="#top" className="brand" onClick={() => setOpen(false)}>
-          <img src="/logo.png" alt="" width={48} height={48} />
+          <Logo size={48} />
           <span>
             <strong>Lakshmi</strong>
             <small>Home Care Services</small>

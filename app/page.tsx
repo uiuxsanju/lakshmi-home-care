@@ -1,5 +1,6 @@
 import { Check, Minus, Phone, MapPin, Clock, Instagram, ArrowUpRight, ArrowRight } from "lucide-react";
 import Header from "@/components/Header";
+import Logo from "@/components/Logo";
 import BookingForm from "@/components/BookingForm";
 import Gallery from "@/components/Gallery";
 import Faq from "@/components/Faq";
@@ -406,7 +407,7 @@ export default function Home() {
 
           <div className="foot-grid">
             <div className="foot-brand">
-              <img src="/logo.png" alt="" width={44} height={44} />
+              <Logo size={96} full />
               <p>
                 <strong>Lakshmi Home Care Services</strong>
                 <br />
