@@ -1,0 +1,58 @@
+"use client";
+
+import { useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { categories, waLink, bookMessage } from "@/lib/data";
+
+export default function ServiceIndex() {
+  const [active, setActive] = useState(0);
+
+  return (
+    <div className="svc-index">
+      <ol className="svc-list">
+        {categories.map((c, i) => (
+          <li
+            key={c.id}
+            className={i === active ? "svc-row is-active" : "svc-row"}
+            onMouseEnter={() => setActive(i)}
+            onFocus={() => setActive(i)}
+            data-reveal
+          >
+            <span className="svc-no">{String(i + 1).padStart(2, "0")}</span>
+            <div className="svc-main">
+              <div className="svc-head">
+                <h3>{c.title}</h3>
+                <span className="svc-price">{c.from ? <>from <b>{c.from}</b></> : "Quote on visit"}</span>
+              </div>
+              <img className="svc-thumb" src={c.image} alt={c.title} loading="lazy" />
+              <p>{c.blurb}</p>
+              <ul className="svc-items">
+                {c.items.map((it) => (
+                  <li key={it}>
+                    <a href={waLink(bookMessage(it))} target="_blank" rel="noopener">
+                      {it}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <a
+                className="link-arrow"
+                href={waLink(`Hi Lakshmi Home Care 👋\nI need ${c.from ? "to book" : "a quote for"} *${c.title}*.\nArea in Vizag: \nDetails: `)}
+                target="_blank"
+                rel="noopener"
+              >
+                {c.from ? "Book on WhatsApp" : "Ask for a quote"} <ArrowUpRight size={16} />
+              </a>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div className="svc-stage" aria-hidden="true">
+        {categories.map((c, i) => (
+          <img key={c.id} src={c.image} alt="" className={i === active ? "is-active" : ""} loading="lazy" />
+        ))}
+      </div>
+    </div>
+  );
+}

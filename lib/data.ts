@@ -158,7 +158,7 @@ export const categories: Category[] = [
   },
   {
     id: "ac",
-    image: "/images/ac-service.webp",
+    image: "/images/ac-repair.webp",
     from: "₹650",
     title: "AC Services",
     blurb: "Stay cool, stay comfortable. Expert technicians, professional service.",
@@ -174,7 +174,7 @@ export const categories: Category[] = [
   },
   {
     id: "painting",
-    image: "/images/painting.webp",
+    image: "/images/painting-wall.webp",
     title: "Painting",
     blurb: "Give your home a fresh & beautiful look — inside and out.",
     icon: "paint",

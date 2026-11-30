@@ -31,7 +31,7 @@ export default function Header() {
         <a href="#top" className="brand" onClick={() => setOpen(false)}>
           <img src="/logo.png" alt="" width={48} height={48} />
           <span>
-            <strong>LAKSHMI</strong>
+            <strong>Lakshmi</strong>
             <small>Home Care Services</small>
           </span>
         </a>
@@ -48,8 +48,8 @@ export default function Header() {
         </nav>
 
         <div className="header-actions">
-          <a className="btn btn-wa btn-sm hide-sm" href={waLink("Hi Lakshmi Home Care 👋 I'd like to book a service.")} target="_blank" rel="noopener">
-            <WhatsAppIcon size={18} /> Book now
+          <a className="btn btn-primary btn-sm hide-sm" href={waLink("Hi Lakshmi Home Care 👋 I'd like to book a service.")} target="_blank" rel="noopener">
+            <WhatsAppIcon size={17} /> Book now
           </a>
           <button className="menu-btn" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
             {open ? <X /> : <Menu />}
