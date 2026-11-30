@@ -1,22 +1,38 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { categories, waLink, bookMessage } from "@/lib/data";
 
 export default function ServiceIndex() {
   const [active, setActive] = useState(0);
+  const listRef = useRef<HTMLOListElement>(null);
+
+  // While scrolling, the row crossing the middle of the screen drives the photo.
+  useEffect(() => {
+    const rows = Array.from(listRef.current?.querySelectorAll<HTMLElement>(".svc-row") ?? []);
+    if (!rows.length || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.index));
+        }),
+      { rootMargin: "-45% 0px -45% 0px" }
+    );
+    rows.forEach((r) => io.observe(r));
+    return () => io.disconnect();
+  }, []);
 
   return (
     <div className="svc-index">
-      <ol className="svc-list">
+      <ol className="svc-list" ref={listRef}>
         {categories.map((c, i) => (
           <li
             key={c.id}
             className={i === active ? "svc-row is-active" : "svc-row"}
             onMouseEnter={() => setActive(i)}
             onFocus={() => setActive(i)}
-            data-reveal
+            data-index={i}
           >
             <span className="svc-no">{String(i + 1).padStart(2, "0")}</span>
             <div className="svc-main">
