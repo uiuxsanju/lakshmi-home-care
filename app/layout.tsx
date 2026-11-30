@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Lakshmi Home Care Services, Vizag",
     description: "Clean Spaces, Better Living. Deep cleaning, AC, painting & interiors across Vizag. Book on WhatsApp.",
-    images: ["/images/hero-team.webp"],
+    images: ["/images/hero-lakshmi-team.webp"],
     locale: "en_IN",
     type: "website",
   },

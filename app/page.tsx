@@ -58,9 +58,9 @@ export default function Home() {
       <main id="top">
         {/* ───────── HERO ───────── */}
         <section className="hero">
-          <img className="hero-photo" src="/images/hero-team.webp" alt="Lakshmi Home Care cleaning team in a bright living room" fetchPriority="high" />
-          <div className="hero-shade" aria-hidden="true" />
-          <div className="container hero-inner">
+          <div className="hero-glow" aria-hidden="true" />
+          <div className="container hero-grid">
+          <div className="hero-inner">
             <span className="pill pill-glass">
               <MapPin size={15} /> Serving all locations in Vizag
             </span>
@@ -92,6 +92,21 @@ export default function Home() {
                 <Leaf /> Eco-friendly products
               </li>
             </ul>
+          </div>
+          <figure className="hero-figure">
+            <img
+              src="/images/hero-lakshmi-team.webp"
+              srcSet="/images/hero-lakshmi-team-900.webp 900w, /images/hero-lakshmi-team.webp 1536w"
+              sizes="(max-width: 900px) 100vw, 640px"
+              alt="Lakshmi Home Care Services team cleaning a living room in branded uniforms"
+              width={1536}
+              height={1024}
+              fetchPriority="high"
+            />
+            <figcaption>
+              <span className="fc-dot" /> Our trained team at work
+            </figcaption>
+          </figure>
           </div>
         </section>
 
