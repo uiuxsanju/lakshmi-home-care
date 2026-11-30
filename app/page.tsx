@@ -184,7 +184,7 @@ export default function Home() {
                     <th className="sticky-col" />
                     {packages.map((p) => (
                       <td key={p.id} className={p.popular ? "is-pop" : ""}>
-                        <a className={p.popular ? "btn btn-primary btn-sm" : "btn btn-line btn-sm"} href={waLink(bookMessage(p.title, rupee(p.price)))} target="_blank" rel="noopener">
+                        <a className="btn btn-primary btn-sm" href={waLink(bookMessage(p.title, rupee(p.price)))} target="_blank" rel="noopener">
                           Book
                         </a>
                       </td>
@@ -205,7 +205,7 @@ export default function Home() {
                   </div>
                   {p.popular && <span className="pm-pop">Most booked</span>}
                   <p className="pm-inc">{p.includes.join(" · ")}</p>
-                  <a className={p.popular ? "btn btn-primary" : "btn btn-line"} href={waLink(bookMessage(p.title, rupee(p.price)))} target="_blank" rel="noopener">
+                  <a className="btn btn-primary" href={waLink(bookMessage(p.title, rupee(p.price)))} target="_blank" rel="noopener">
                     <WhatsAppIcon size={17} /> Book {p.title.replace(" House", "")}
                   </a>
                 </li>
@@ -213,8 +213,8 @@ export default function Home() {
             </ol>
             <p className="table-note">
               Villa, bigger home or office?{" "}
-              <a className="link-arrow" href={waLink(bookMessage("Custom deep cleaning quote"))} target="_blank" rel="noopener">
-                Ask for a custom quote <ArrowUpRight size={15} />
+              <a className="btn btn-primary btn-sm" href={waLink(bookMessage("Custom deep cleaning quote"))} target="_blank" rel="noopener">
+                <WhatsAppIcon size={16} /> Ask for a custom quote
               </a>
             </p>
           </div>
@@ -492,6 +492,9 @@ function MenuList({ items }: { items: { name: string; note?: string; price: stri
             </span>
             <span className="m-dots" aria-hidden="true" />
             <span className="m-price">{p.price}</span>
+            <span className="m-book">
+              <WhatsAppIcon size={14} /> Book
+            </span>
           </a>
         </li>
       ))}

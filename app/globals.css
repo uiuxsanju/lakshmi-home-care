@@ -1670,3 +1670,25 @@ dd {
 @media (max-width: 640px) { .svc-cta { width: 100%; } }
 
 .foot-brand svg { flex-shrink: 0; }
+
+/* Price list: solid green Book pill on every row */
+.menu-list a { align-items: center; }
+.m-dots { transform: translateY(4px); }
+.m-book {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: var(--r);
+  background: var(--green);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+.menu-list a:hover .m-book { background: var(--green-ink); }
+.table-note .btn { margin-left: 8px; vertical-align: middle; }
+@media (max-width: 640px) {
+  .table-note .btn { margin: 10px 0 0; display: flex; width: 100%; }
+}
